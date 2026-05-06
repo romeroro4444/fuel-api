@@ -22,17 +22,11 @@ API REST desarrollada en Python con FastAPI para buscar estaciones de combustibl
    pip install -r requirements.txt
 ```
 
-3. Crea un archivo `.env` en la raíz del proyecto con tu token de la CNE:
-   CNE_TOKEN="tu_token_aqui"
+3. Crea un archivo `.env` en la raíz del proyecto con tus credenciales de la CNE:
+   CNE_EMAIL="tu_correo@gmail.com"
+   CNE_PASSWORD="tu_contraseña"
 
-> El token se obtiene haciendo un POST a `https://api.cne.cl/api/login` con tu email y contraseña registrados en [api.cne.cl]:
->
-> ```json
-> {
->   "email": "tu_correo@gmail.com",
->   "password": "tu_contraseña"
-> }
-> ```
+   > El token se genera automáticamente al iniciar el servidor usando el endpoint `https://api.cne.cl/api/login`.
 
 4. Levanta el servidor:
 

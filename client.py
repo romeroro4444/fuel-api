@@ -4,15 +4,30 @@ import os
 
 load_dotenv()
 
-TOKEN = os.getenv("CNE_TOKEN")
+EMAIL = os.getenv("CNE_EMAIL")
+PASSWORD = os.getenv("CNE_PASSWORD")
 BASE_URL = "https://api.cne.cl/api/v4/estaciones"
+LOGIN_URL = "https://api.cne.cl/api/login"
+
+def obtener_token():
+    if not EMAIL or not PASSWORD:
+        raise Exception("Credenciales no configuradas. Revisa el archivo .env")
+    
+    response = requests.post(LOGIN_URL, data={
+        "email": EMAIL,
+        "password": PASSWORD
+    })
+    
+    if response.status_code != 200:
+        raise Exception(f"Error al obtener token: {response.status_code}")
+    
+    return response.json().get("token")
 
 def obtener_estaciones():
-    if not TOKEN:
-        raise Exception("Token no configurado. Revisa el archivo .env")
+    token = obtener_token()
     
     headers = {
-        "Authorization": f"Bearer {TOKEN}"
+        "Authorization": f"Bearer {token}"
     }
     
     response = requests.get(BASE_URL, headers=headers)
